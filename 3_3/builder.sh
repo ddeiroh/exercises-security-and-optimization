@@ -8,15 +8,10 @@ if [ "$#" -ne 2 ]; then
 fi
 
 # download from github logic
-git clone $1 $dir_name
+git clone https://github.com/$1 $dir_name
 
 # build the app
 docker build -t $2 $dir_name
 
 # publish it to Docker Hub
-function verifyLogin(){
-  logged=$( [[ grep "Username" <(docker info) ]] 
-
-}
-
 docker push $2

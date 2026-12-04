@@ -1,0 +1,14 @@
+FROM golang:1.27.3
+
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://localhost:8000
+
+#RUN apt-get update && apt-get install -y git
+WORKDIR /myapp
+COPY code/example-backend .
+RUN go build
+EXPOSE 8080
+RUN useradd -m nonroot-user
+RUN chown nonroot-user .
+USER nonroot-user
+CMD ["./server"]
